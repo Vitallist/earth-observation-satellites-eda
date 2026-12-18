@@ -1,15 +1,16 @@
 # Earth Observation Satellites & Launch Vehicles: Data Analysis (1958–2026)
 
 ## Project Overview
-Exploratory Data Analysis (EDA), data quality audit, and statistical modeling based on a custom-compiled relational dataset of **5,695 Earth observation satellite missions** spanning the entire Space Age (1958–2026).
+End-to-end data analytics project featuring Exploratory Data Analysis (EDA), data quality audit, SQL modeling, and an **interactive Power BI dashboard** built on a custom-compiled dataset of **5,695 Earth observation satellite missions** (1958–2026).
 
-**Tech Stack:** Python (Pandas, NumPy, Matplotlib, Seaborn, Plotly), SQL (PostgreSQL dialect), Excel.
+**Tech Stack:** Python (Pandas, NumPy, Matplotlib, Seaborn, Plotly), SQL, Power BI, Excel.
 
 ## Repository Structure
-- `data/` — Cleaned and standardized datasets (`satellites_clean.csv`, `rockets_launches.csv`).
-- `notebooks/` — Jupyter Notebook (`eda_analysis.ipynb`) covering data cleaning, domain-driven imputation, statistical analysis, outlier detection, and static/interactive visualizations.
-- `sql/` — Analytical SQL queries (`analytical_queries.sql`) demonstrating joins, CTEs, aggregations, and window functions.
-- `images/` — Exported static and interactive charts.
+- `data/` - Cleaned and standardized datasets (`satellites_clean.csv`, `rockets_launches.csv`).
+- `notebooks/` - Jupyter Notebook (`eda_analysis.ipynb`) covering data cleaning, domain-driven imputation, statistical analysis, outlier detection, and static/interactive visualizations.
+- `sql/` - Analytical SQL queries (`analytical_queries.sql`) demonstrating joins, CTEs, aggregations, and window functions.
+- `powerbi/` - Interactive Power BI report file (`Dashboard.pbix`).
+- `images/` - Exported static and interactive charts.
 
 ## Data Cleaning & Methodology
 - **Data Quality Audit & Deduplication:** Audited missing values across 20 attributes, standardized country (90+ entities), sector, and spaceport taxonomies from Russian into English, and verified uniqueness by satellite identifier.

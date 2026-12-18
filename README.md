@@ -41,3 +41,11 @@ Exploratory Data Analysis (EDA), data quality audit, and statistical modeling ba
 ### 4. Statistical Analysis: Lifespan Outliers & Mass Correlation
 ![Mission Lifespan Outliers](images/lifespan_boxplot.png)
 ![Mass Correlation](images/mass_correlation.png)
+
+### 5. Interactive Power BI Dashboard (Demo)
+
+
+https://github.com/user-attachments/assets/5bf36a91-2ff4-4350-9e72-4a4b047acad8
+
+
+

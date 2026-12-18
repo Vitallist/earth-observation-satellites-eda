@@ -1,0 +1,73 @@
+-- 1. Top 10 countries by satellite count and average launch mass (GROUP BY + HAVING)
+SELECT 
+    country,
+    COUNT(*) AS total_satellites,
+    ROUND(AVG(launch_mass_kg), 1) AS avg_mass_kg,
+    COUNT(CASE WHEN status = 'Active' THEN 1 END) AS active_count
+FROM satellites
+WHERE country IS NOT NULL
+GROUP BY country
+HAVING COUNT(*) >= 10
+ORDER BY total_satellites DESC
+LIMIT 10;
+
+-- 2. Year-over-Year (YoY) launch growth using Window Functions (LAG)
+WITH yearly_launches AS (
+    SELECT 
+        EXTRACT(YEAR FROM launch_date) AS launch_year,
+        COUNT(*) AS launches_count
+    FROM satellites
+    WHERE launch_date IS NOT NULL
+    GROUP BY 1
+)
+SELECT 
+    launch_year,
+    launches_count,
+    LAG(launches_count) OVER (ORDER BY launch_year) AS prev_year_count,
+    ROUND(
+        (launches_count - LAG(launches_count) OVER (ORDER BY launch_year)) * 100.0 / 
+        NULLIF(LAG(launches_count) OVER (ORDER BY launch_year), 0), 
+    1) AS yoy_growth_pct
+FROM yearly_launches
+WHERE launch_year >= 2010
+ORDER BY launch_year;
+
+-- 3. Top 3 heaviest satellites per country (Window Function: ROW_NUMBER)
+WITH ranked_satellites AS (
+    SELECT 
+        country,
+        satellite_name,
+        launch_mass_kg,
+        ROW_NUMBER() OVER (PARTITION BY country ORDER BY launch_mass_kg DESC) AS mass_rank
+    FROM satellites
+    WHERE launch_mass_kg IS NOT NULL AND country IS NOT NULL
+)
+SELECT country, satellite_name, launch_mass_kg, mass_rank
+FROM ranked_satellites
+WHERE mass_rank <= 3;
+
+-- 4. Rocket reliability ranking (JOIN satellites with rockets table)
+SELECT 
+    r.rocket_name,
+    r.total_launches,
+    r.successful_launches,
+    ROUND(r.successful_launches * 100.0 / NULLIF(r.total_launches, 0), 2) AS success_rate_pct,
+    COUNT(s.satellite_name) AS eo_satellites_carried
+FROM rockets r
+LEFT JOIN satellites s ON r.rocket_name = s.rocket
+WHERE r.total_launches >= 10
+GROUP BY r.rocket_name, r.total_launches, r.successful_launches
+ORDER BY success_rate_pct DESC, total_launches DESC;
+
+-- 5. Rideshare trend: Average satellites deployed per launch date by year
+SELECT 
+    EXTRACT(YEAR FROM launch_date) AS launch_year,
+    COUNT(satellite_name) AS total_satellites,
+    COUNT(DISTINCT launch_date) AS unique_launch_dates,
+    ROUND(COUNT(satellite_name)::numeric / NULLIF(COUNT(DISTINCT launch_date), 0), 2) AS avg_sats_per_launch
+FROM satellites
+WHERE launch_date IS NOT NULL 
+  AND status != 'Planned'
+  AND EXTRACT(YEAR FROM launch_date) <= 2026
+GROUP BY 1
+ORDER BY launch_year;
